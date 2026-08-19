@@ -2,7 +2,16 @@
 
 A Home Assistant custom row that keeps the native `input_datetime` time editor and adds a toggle for a separate `input_boolean` entity.
 
-## Installation
+## Installation with HACS
+
+In HACS, add this repository as a custom repository with type **Dashboard**. Install it, then add this Lovelace resource:
+
+```yaml
+url: /hacsfiles/ha-toggle-in-datetime-row/ha-toggle-in-datetime-row.js
+type: module
+```
+
+## Manual installation
 
 Copy `ha-toggle-in-datetime-row.js` to `/config/www/` and add it as a Lovelace resource:
 
