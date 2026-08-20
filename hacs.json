@@ -1,5 +1,6 @@
 {
   "name": "Toggle in datetime row",
+  "content_in_root": true,
   "filename": "ha-toggle-in-datetime-row.js",
   "render_readme": true
 }
