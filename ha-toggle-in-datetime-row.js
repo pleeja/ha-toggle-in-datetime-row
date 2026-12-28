@@ -20,6 +20,11 @@ class HaToggleInDatetimeRow extends HTMLElement {
     if (typeof this.datetimeRow.setConfig === 'function') {
       this.datetimeRow.setConfig(datetimeConfig);
     } else {
+      // Trigger Home Assistant's lazy loading of the native datetime row.
+      window.loadCardHelpers()
+        .then(helpers => helpers.createRowElement(datetimeConfig))
+        .catch(error => console.error('Failed to load datetime row', error));
+
       customElements.whenDefined('hui-input-datetime-entity-row').then(() => {
         this.datetimeRow.setConfig(datetimeConfig);
         if (this._hass) {
